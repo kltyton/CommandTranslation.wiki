@@ -17,6 +17,10 @@ Language files use `assets/command_translation/lang/<locale>.json`, or the same 
 | `command_translation.literal.<literal>.alias` | Shared literal fallback / 共用字面项回退 |
 | `command_translation.value.<original value>.alias` | Finite argument aliases / 有限枚举值别名 |
 | `command_translation.registry.<registry ID>.<resource ID>.name` | Explicit resource name / 资源名称覆盖 |
+| `command_translation.name.<family>.field.<path>` | Context-specific short field name / 上下文字段短名称 |
+| `command_translation.name.field.<raw field name>` | Explicit shared short field name / 显式共用字段短名称 |
+| `command_translation.name.<family>.field.<path>.value.<raw value>` | Short value name / 具体值短名称 |
+| `command_translation.name.value.type.<type name>.<raw value>` | Shared short value name / 共用值短名称 |
 | `command_translation.tag.<registry path>.<namespace>.<tag path>` | Registry-specific tag name / 分注册表的标签名称 |
 
 The `minecraft:` prefix is removed from vanilla root documentation paths. Other namespaces stay intact. Tag-key registry/resource paths replace slashes with dots; full IDs in general registry keys keep colons and slashes.
@@ -66,6 +70,10 @@ Families / 字段族: `component.<ID>`, `nbt.item`, `nbt.entity`, `nbt.entity.<e
 An entity-specific NBT family applies when the command context supplies its entity type. Arrays omit their numeric indices. Wildcards match path members; exact value entries take priority over shared value types.
 
 实体专用 NBT 字段族在命令上下文能确定实体类型时使用。数组不包含数字下标，通配符匹配路径成员，具体值词条优先于共用值类型。
+
+Names are short labels used for display and insertion. Descriptions are tooltip/search text, never executable aliases. Missing names retain raw keys or values. The independent `name.` prefix avoids collisions with nested fields called `name`. Component names use the general registry-name key for `minecraft:data_component_type`; component descriptions keep `help.component.<ID>`.
+
+名称用于显示和插入，描述用于悬停和搜索，不能作为执行别名。缺少名称时保留原始键值。独立的 `name.` 前缀不会与名为 `name` 的嵌套字段混用。组件名称使用 `minecraft:data_component_type` 的通用注册表名称键，组件描述继续使用 `help.component.<ID>`。
 
 ```mermaid
 flowchart TD
