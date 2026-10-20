@@ -1,5 +1,7 @@
 # Compatibility Guide
 
+This is the retained manual reference. Start with [Export and Translate](Export-en-US) for the shorter workflow.
+
 [Home](Home) · [中文](Compatibility-zh-CN) · [Key Reference](Reference)
 
 ## Reuse Existing Translations

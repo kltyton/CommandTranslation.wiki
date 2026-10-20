@@ -1,5 +1,7 @@
 # 兼容指南
 
+这是保留的手动接入档案。一般接入请先看[导出后翻译](Export-zh-CN)。
+
 [首页](Home) · [English](Compatibility-en-US) · [语言键参考](Reference)
 
 ## 先复用已有翻译
